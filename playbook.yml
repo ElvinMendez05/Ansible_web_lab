@@ -1,0 +1,19 @@
+- name: Configurar servidores web
+  hosts: webservers
+  become: false # YA NO NECESITAS SUDO
+  tasks:
+    - name: Instalar nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Copiar página personalizada
+      copy:
+        src: "{{ playbook_dir }}/site/index.html"
+        dest: /var/www/html/index.html
+    - name: Asegurar que nginx esté corriendo
+      service:
+        name: nginx
+        state: started
+        enabled: true
